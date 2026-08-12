@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classificador de Notas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f0f0f0;
+            margin: 0;
+        }
+
+        .caixa {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #1a1a2e;
+        }
+
+        .info {
+            font-size: 1.1rem;
+            color: #2c3e50;
+        }
+
+        /* ============================================================
+           CSS: ESTILOS USANDO ID + CLASSES
+           O ID #resultado conecta com HTML e JS
+           As classes .excelente, .bom, etc. são aplicadas via JS
+           ============================================================ */
+        #resultado {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 15px;
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #resultado.excelente {
+            background: #d4edda;
+            color: #28a745;
+            border: 3px solid #28a745;
+        }
+
+        #resultado.bom {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 3px solid #17a2b8;
+        }
+
+        #resultado.regular {
+            background: #fff3cd;
+            color: #856404;
+            border: 3px solid #ffc107;
+        }
+
+        #resultado.insuficiente {
+            background: #f8d7da;
+            color: #dc3545;
+            border: 3px solid #dc3545;
+        }
+
+        #resultado.aguardando {
+            background: #e9ecef;
+            color: #6c757d;
+            border: 3px dashed #dee2e6;
+        }
+
+        input {
+            padding: 10px 16px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            width: 150px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #f7971e;
+            box-shadow: 0 0 0 3px rgba(247, 151, 30, 0.2);
+        }
+
+        .dica {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="caixa">
+        <h1>📊 Classificador de Notas</h1>
+        <p class="info">Digite uma nota de 0 a 10</p>
+
+        <!-- ============================================================
+        HTML: Estrutura da página
+        id="notaInput" → conecta com o JavaScript via getElementById
+        oninput="classificar()" → chama a função a cada tecla digitada
+        id="resultado" → conecta com o CSS (#resultado) e com o JavaScript
+        ============================================================ -->
+        <input type="number" id="notaInput" placeholder="0 a 10" min="0" max="10" step="0.1" oninput="classificar()">
+
+        <div id="resultado" class="aguardando">Aguardando digitação...</div>
+
+        <p class="dica">💡 Digite um número para ver a classificação em tempo real</p>
+    </div>
+
+    <script>
+        // ============================================================
+        // JAVASCRIPT: Lógica da classificação
+        // document.getElementById("notaInput") → busca o input
+        // document.getElementById("resultado") → busca o elemento de resultado
+        // className → aplica a classe CSS correspondente
+        // textContent → altera o texto exibido
+        // ============================================================
+
+        function classificar() {
+            let input = document.getElementById("notaInput");
+            let resultado = document.getElementById("resultado");
+
+            let nota = parseFloat(input.value);
+
+            if (isNaN(nota) || nota < 0 || nota > 10) {
+                resultado.textContent = "⚠️ Digite um número válido (0 a 10)";
+                resultado.className = "aguardando";
+                return;
+            }
+
+            // ⬇️ LÓGICA DE CLASSIFICAÇÃO ⬇️
+            if (nota >= 9) {
+                resultado.textContent = "🌟 Excelente";
+                resultado.className = "excelente"; // Aplica classe CSS
+            } else if (nota >= 7) {
+                resultado.textContent = "✅ Bom";
+                resultado.className = "bom"; // Aplica classe CSS
+            } else if (nota >= 5) {
+                resultado.textContent = "📚 Regular";
+                resultado.className = "regular"; // Aplica classe CSS
+            } else {
+                resultado.textContent = "❌ Insuficiente";
+                resultado.className = "insuficiente"; // Aplica classe CSS
+            }
+        }
+    </script>
+</body>
+
+</html>
